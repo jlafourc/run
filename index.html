@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculatrice d'allure de course</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Segoe UI"', "Roboto", "sans-serif"]
+          },
+          colors: {
+            brand: {
+              50: "#eef3ff",
+              100: "#d8e4ff",
+              400: "#638bff",
+              500: "#4f73c4",
+              600: "#3558a6",
+              700: "#27447f"
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-brand-50 to-white text-slate-800 antialiased selection:bg-brand-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950 dark:text-slate-100">
+  <main class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-10 sm:px-6 sm:py-16">
+    <header class="rounded-3xl bg-white/90 p-8 text-center shadow-2xl ring-1 ring-brand-100/70 backdrop-blur dark:bg-slate-900/70 dark:ring-slate-700/60">
+      <h1 class="text-3xl font-semibold tracking-tight text-brand-600 sm:text-4xl dark:text-brand-100">
+        Calculatrice d'allure de course
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600 sm:text-xl dark:text-slate-300">
+        Calculez votre allure, la distance parcourue ou la durée d'une sortie en ne renseignant que deux valeurs.
+        Aucun compte ni installation : tout se passe ici-même.
+      </p>
+    </header>
+
+    <section class="rounded-3xl bg-white/95 p-8 shadow-2xl ring-1 ring-brand-100/70 backdrop-blur dark:bg-slate-900/80 dark:ring-slate-700/60">
+      <fieldset class="space-y-6">
+        <legend class="text-sm font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-100">
+          Paramètres
+        </legend>
+
+        <div class="space-y-2">
+          <label for="mode" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Je veux calculer&nbsp;:
+          </label>
+          <select id="mode" class="block w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40">
+            <option value="pace">Mon allure (min/km)</option>
+            <option value="distance">La distance (km)</option>
+            <option value="duration">La durée (hh:mm:ss)</option>
+          </select>
+        </div>
+
+        <div id="distance-group" class="space-y-4">
+          <div class="space-y-2">
+            <label for="distance" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Distance (en kilomètres)
+            </label>
+            <input id="distance" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex. 10" class="block w-full rounded-2xl border border-slate-200/80 bg-white/80 px-4 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+          </div>
+          <div class="flex flex-wrap gap-2.5" aria-label="Distances rapides">
+            <button type="button" class="chip-distance rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 dark:border-brand-500/40 dark:bg-brand-500/10 dark:text-brand-100" data-distance="5">
+              5 km
+            </button>
+            <button type="button" class="chip-distance rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 dark:border-brand-500/40 dark:bg-brand-500/10 dark:text-brand-100" data-distance="10">
+              10 km
+            </button>
+            <button type="button" class="chip-distance rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 dark:border-brand-500/40 dark:bg-brand-500/10 dark:text-brand-100" data-distance="21.097">
+              Semi
+            </button>
+            <button type="button" class="chip-distance rounded-full border border-brand-100 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-700 transition hover:-translate-y-0.5 hover:bg-brand-100/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 dark:border-brand-500/40 dark:bg-brand-500/10 dark:text-brand-100" data-distance="42.195">
+              Marathon
+            </button>
+          </div>
+        </div>
+
+        <div id="duration-group" class="space-y-3">
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Durée totale</p>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              Heures
+              <input id="duration-hours" type="number" inputmode="numeric" min="0" step="1" placeholder="0" class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              Minutes
+              <input id="duration-minutes" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="45" class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              Secondes
+              <input id="duration-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="0" class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+            </label>
+          </div>
+        </div>
+
+        <div id="pace-group" class="space-y-3">
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Allure cible</p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              Minutes / km
+              <input id="pace-minutes" type="number" inputmode="numeric" min="0" step="1" placeholder="4" class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+            </label>
+            <label class="flex flex-col gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              Secondes / km
+              <input id="pace-seconds" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="30" class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition focus-visible:border-brand-400 focus-visible:ring-4 focus-visible:ring-brand-100 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:focus-visible:border-brand-400 dark:focus-visible:ring-brand-600/40" />
+            </label>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Remarque&nbsp;: allure exprimée en minutes et secondes par kilomètre.
+          </p>
+        </div>
+
+        <button id="calculate-btn" type="button" class="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-600 to-sky-500 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:shadow-brand-600/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:w-auto">
+          Calculer
+        </button>
+
+        <output id="result" role="status" aria-live="polite" class="block min-h-[3rem] whitespace-pre-line rounded-2xl border border-brand-100/70 bg-brand-50/80 px-4 py-4 text-base font-semibold text-brand-700 shadow-sm dark:border-brand-600/40 dark:bg-slate-900/60 dark:text-brand-100"></output>
+      </fieldset>
+    </section>
+
+    <p class="text-center text-sm text-slate-500 dark:text-slate-400">
+      Astuce&nbsp;: sauvegardez cette page sur votre téléphone pour l'utiliser hors-ligne.
+    </p>
+  </main>
+
+  <script>
+    const modeSelect = document.getElementById("mode");
+    const distanceInput = document.getElementById("distance");
+    const durationInputs = {
+      hours: document.getElementById("duration-hours"),
+      minutes: document.getElementById("duration-minutes"),
+      seconds: document.getElementById("duration-seconds")
+    };
+    const paceInputs = {
+      minutes: document.getElementById("pace-minutes"),
+      seconds: document.getElementById("pace-seconds")
+    };
+    const output = document.getElementById("result");
+    const calculateButton = document.getElementById("calculate-btn");
+    const distanceGroup = document.getElementById("distance-group");
+    const durationGroup = document.getElementById("duration-group");
+    const paceGroup = document.getElementById("pace-group");
+    const chips = document.querySelectorAll(".chip-distance");
+
+    const decimalFormatter = new Intl.NumberFormat("fr-FR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const integerFormatter = new Intl.NumberFormat("fr-FR");
+
+    function formatDuration(totalSeconds) {
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = Math.round(totalSeconds % 60);
+      return [
+        hours.toString().padStart(2, "0"),
+        minutes.toString().padStart(2, "0"),
+        seconds.toString().padStart(2, "0")
+      ].join(":");
+    }
+
+    function formatPace(paceSeconds) {
+      const minutes = Math.floor(paceSeconds / 60);
+      const seconds = Math.round(paceSeconds % 60);
+      return `${minutes}:${seconds.toString().padStart(2, "0")} / km`;
+    }
+
+    function getDurationSeconds() {
+      const hours = Number(durationInputs.hours.value) || 0;
+      const minutes = Number(durationInputs.minutes.value) || 0;
+      const seconds = Number(durationInputs.seconds.value) || 0;
+      return hours * 3600 + minutes * 60 + seconds;
+    }
+
+    function getPaceSeconds() {
+      const minutes = Number(paceInputs.minutes.value) || 0;
+      const seconds = Number(paceInputs.seconds.value) || 0;
+      return minutes * 60 + seconds;
+    }
+
+    function setModeVisibility(mode) {
+      distanceGroup.classList.toggle("hidden", mode === "distance");
+      durationGroup.classList.toggle("hidden", mode === "duration");
+      paceGroup.classList.toggle("hidden", mode === "pace");
+    }
+
+    function calculate() {
+      const mode = modeSelect.value;
+      output.textContent = "";
+
+      const distance = Number(distanceInput.value);
+      const durationSeconds = getDurationSeconds();
+      const paceSeconds = getPaceSeconds();
+
+      if (mode === "pace") {
+        if (!distance || distance <= 0) {
+          output.textContent = "Veuillez renseigner une distance valide.";
+          return;
+        }
+        if (!durationSeconds || durationSeconds <= 0) {
+          output.textContent = "Veuillez renseigner une durée valide.";
+          return;
+        }
+
+        const resultPaceSeconds = durationSeconds / distance;
+        const speed = distance / (durationSeconds / 3600);
+        output.textContent =
+          `Allure: ${formatPace(resultPaceSeconds)}\n` +
+          `Vitesse moyenne: ${decimalFormatter.format(speed)} km/h`;
+        return;
+      }
+
+      if (mode === "distance") {
+        if (!durationSeconds || durationSeconds <= 0) {
+          output.textContent = "Veuillez renseigner une durée valide.";
+          return;
+        }
+        if (!paceSeconds || paceSeconds <= 0) {
+          output.textContent = "Veuillez renseigner une allure valide.";
+          return;
+        }
+
+        const resultDistance = durationSeconds / paceSeconds;
+        const distanceKm = decimalFormatter.format(resultDistance);
+        const distanceMeters = integerFormatter.format(Math.round(resultDistance * 1000));
+        output.textContent =
+          `Distance: ${distanceKm} km\n` +
+          `Soit ${distanceMeters} mètres`;
+        return;
+      }
+
+      if (mode === "duration") {
+        if (!distance || distance <= 0) {
+          output.textContent = "Veuillez renseigner une distance valide.";
+          return;
+        }
+        if (!paceSeconds || paceSeconds <= 0) {
+          output.textContent = "Veuillez renseigner une allure valide.";
+          return;
+        }
+
+        const totalSeconds = distance * paceSeconds;
+        const formatted = formatDuration(totalSeconds);
+        output.textContent =
+          `Durée: ${formatted}\n` +
+          `Temps total en minutes: ${decimalFormatter.format(totalSeconds / 60)} min`;
+      }
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const value = chip.getAttribute("data-distance");
+        if (value) {
+          distanceInput.value = value;
+        }
+      });
+    });
+
+    modeSelect.addEventListener("change", event => {
+      setModeVisibility(event.target.value);
+      output.textContent = "";
+    });
+
+    calculateButton.addEventListener("click", calculate);
+    setModeVisibility(modeSelect.value);
+  </script>
+</body>
+</html>
